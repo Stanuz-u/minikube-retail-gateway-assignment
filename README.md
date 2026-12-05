@@ -133,6 +133,10 @@ kubectl get svc -A
 kubectl describe gateway retail-gateway -n gateway-system
 kubectl get events -A --sort-by=.lastTimestamp
 ```
+## What I Learned
+Gateway API separates Infra (Gateway) from App (HTTPRoute) — better than old Ingress
+Why HTTPRoute can show 404 even when Pods are running
+How to do safe Canary + Rollback without downtime
 
 ## Original Version Reference
 See [Original Version Reference](./doc/original-version-reference.md) for details about the original AWS Retail Store Sample Application and the resources adapted for this project.
