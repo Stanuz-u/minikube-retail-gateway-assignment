@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: invalid-route
+  namespace: retail
+spec:
+  parentRefs:
+    - name: retail-gateway
+      namespace: gateway-system
+      sectionName: http
+
+  hostnames:
+    - shop.stanley.test
+
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /health
+      backendRefs:
+        - name: catalog
+          port: 80
