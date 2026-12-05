@@ -87,7 +87,8 @@ Apply only one traffic configuration at a time.
 Scale the Stable UI deployment, delete one Pod, and observe Kubernetes recreate the Pod.
 
 ### 11. Perform Troubleshooting Tests
-Test invalid backend references and namespace authorization using HTTPRoute status conditions.
+During the project, the following issues were encountered:
+![alt text](./screenshot/troubleshooting-table.PNG)
 
 ## Canary Deployment Results
 ![alt text](./screenshot/traffic-testing.PNG)
