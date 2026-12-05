@@ -10,6 +10,8 @@ ui-1.2.1
 
 Namespace:
 retail
+gateway-system
+testing
 
 Original UI resources:
 - Deployment: ui
