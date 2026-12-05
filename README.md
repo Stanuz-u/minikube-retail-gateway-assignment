@@ -62,7 +62,8 @@ using kubectl port-forward -n retail svc/ui 8080:80 to connect my localhost to t
 i created and configure the GatewayClass, and Gateway manifests ensure thegateway is connect to the retail namespace.
 
 ### 6. Configure HTTPRoutes
-Apply the storefront and Catalog health-check HTTPRoutes.
+Apply the storefront and Catalog health-check HTTPRoutes and acess and using the hostname listed on the httproutes 
+
 
 ### 7. Test Routing
 Test the storefront and Catalog health-check endpoints using the configured hostname.
