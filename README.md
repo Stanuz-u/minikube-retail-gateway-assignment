@@ -57,19 +57,23 @@ helm install eg oci://docker.io/envoyproxy/gateway-helm --version v1.10.0 -n env
 ### 4. Deploy the Retail Store Application
 i deployed Deploy the AWS Retail Store Sample Application into the `retail` namespace.
 using kubectl port-forward -n retail svc/ui 8080:80 to connect my localhost to the pod service (ui) pod. The browse the using http://localhost :8080
+![alt text](./screenshot/storefront-video.mp4)
 
 ### 5. Configure the Gateway
 i created and configure the GatewayClass, and Gateway manifests ensure thegateway is connect to the retail namespace.
 
 ### 6. Configure HTTPRoutes
-Apply the storefront and Catalog health-check HTTPRoutes and acess and using the hostname listed on the httproutes 
+Apply the storefront and Catalog health-check HTTPRoutes 
 
 
 ### 7. Test Routing
+![alt text](./screenshot/storefront-ui.PNG)
 Test the storefront and Catalog health-check endpoints using the configured hostname.
 
 ### 8. Deploy the Canary Version
+![alt text](./screenshot/stable-canary.mp4)
 Deploy the Canary UI with a different theme from the Stable UI.
+
 
 ### 9. Test Traffic Splitting
 i applied the different HTTPRoute traffic configurations:
@@ -80,17 +84,15 @@ i applied the different HTTPRoute traffic configurations:
 Apply only one traffic configuration at a time.
 
 ### 10. Perform Resilience Testing
-
 Scale the Stable UI deployment, delete one Pod, and observe Kubernetes recreate the Pod.
 
 ### 11. Perform Troubleshooting Tests
 Test invalid backend references and namespace authorization using HTTPRoute status conditions.
 
 ## Canary Deployment Results
+![alt text](./screenshot/traffic-testing.PNG)
 Traffic distribution was tested using 100 HTTP requests.
 for i in $(seq 1 100); do   curl -fsS -H "Host: stanleystore.test" "http://$GATEWAY_IP/"     | grep -oE "theme-(default|orange)\.css" | head -n 1; done | sort | uniq -c
-
-**Observed result:**
 
 ## Deploy the Canary Version
 kubectl apply -f manifest/ui-v2.yaml
@@ -101,10 +103,9 @@ traffic-90-10%.yaml — 90% Stable and 10% Canary.
 traffic-50-50%.yaml — 50% Stable and 50% Canary.
 canary-traffic-100%canary.yaml — 100% Canary.
 stable-100%.yaml — 100% Stable (rollback).
-The observed result represents the 100% Canary configuration. It does not represent the 90/10 traffic-splitting test.
+
 
 ## Catalog Health Check
-
 The Catalog health-check route was configured to rewrite the incoming request path.
 
 **Original request:**
