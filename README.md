@@ -40,45 +40,7 @@ The rewritten request is forwarded to the Catalog Service on port 80.
 - Git and GitHub
 
 ## Repository Structure
-
-minikube-retail-gateway-assignment/
-│
-├── canary/
-│   ├── canary-traffic-100%canary.yaml
-│   ├── stable-100%.yaml
-│   ├── traffic-50-50%.yaml
-│   └── traffic-90-10%.yaml
-│
-├── doc/
-│   └── doc/
-│       └── original-version-reference.md
-│
-├── gateway/
-│   └── envoy/
-│       ├── gateway.yaml
-│       ├── gatewayclass.yaml
-│       ├── httproute.yaml
-│       ├── invalid-route.yaml
-│       └── testing-route.yaml
-│
-├── manifest/
-│   ├── namespaces/
-│   ├── retail-store-app.yaml
-│   └── ui-v2.yaml
-│
-├── screenshot/
-│   ├── Architecture-Flow.png
-│   ├── auto scale ui pod.PNG
-│   ├── canary ui.PNG
-│   ├── delete pod-pod auto replace.PNG
-│   ├── error-500-pod service mismatch.PNG
-│   ├── gateway status.png
-│   ├── namespace gatewayaccess enable troubleshoot.PNG
-│   ├── stable-canary.mp4
-│   ├── storefront ui.PNG
-│   └── traffic-testing.PNG
-│
-└── README.md
+![alt text](./screenshot/file-structure.PNG)
 
 ## Deployment Steps:
 
