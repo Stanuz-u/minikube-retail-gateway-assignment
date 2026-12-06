@@ -243,15 +243,15 @@ HTTPS was implemented using a self-signed TLS certificate for `shop.example.test
 - Generated a self-signed certificate with OpenSSL.
     - openssl req -x509 -nodes -days 365 \
   -newkey rsa:2048 \
-  -keyout shop.example.test.key \
-  -out shop.example.test.crt \
-  -subj "/CN=shop.example.test" \
+  -keyout stanleystore.test.key \
+  -out stanleystore.test.crt \
+  -subj "/CN=stanleystore.test" \
   -addext "subjectAltName=DNS:shop.example.test"
      
 - Created a Kubernetes TLS Secret in `gateway-system`
-    - kubectl create secret tls shop-example-test-tls \
-  --cert=shop.example.test.crt \
-  --key=shop.example.test.key \
+    - kubectl create secret tls stanleystore-test-tls \
+  --cert=stanleystore.test.crt \
+  --key=stanleystore.test.key \
   -n gateway-system.
 
 - Configured an HTTPS listener on port 443 in the gateway.
@@ -263,9 +263,9 @@ HTTPS was implemented using a self-signed TLS certificate for `shop.example.test
 - Implemented HTTP-to-HTTPS redirection using the Gateway API `RequestRedirect` filter.
 
 - Verified HTTPS connectivity using curl and the trusted lab certificate.
-    - curl --cacert certs/shop.example.test.crt \
-  --resolve shop.example.test:443:$GATEWAY_IP \
-  -i https://shop.example.test/
+    - curl --cacert tls-certs/stanleystore.test.crt \
+  --resolve stanleystore.test:443:$GATEWAY_IP \
+  -i https://stanleystore.test/
 
 ![alt text](./screenshot/http-https.PNG)
 
@@ -273,17 +273,17 @@ HTTPS was implemented using a self-signed TLS certificate for `shop.example.test
 
 HTTP request:
 
-`http://shop.example.test/`
+`http://stanleystore.test/`
 
 Redirected to:
 
-`https://shop.example.test/`
+`https://stanleystore.test/`
 
 ### Catalog Health Check
 
 External request:
 
-`https://shop.example.test/api/catalog/health`
+`https://stanleystore.test/api/catalog/health`
 
 Rewritten backend path:
 
