@@ -46,3 +46,11 @@ desktop.ini
 *.tmp
 *.swp
 *.bak
+
+# TLS certificates and private keys
+certs/*.key
+certs/*.crt
+
+# Kubernetes secrets
+secrets.yaml
+*.pem
