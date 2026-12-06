@@ -236,7 +236,7 @@ Envoy Gateway distributes requests according to HTTPRoute weights.
 
 ## HTTPS Configuration
 
-HTTPS was implemented using a self-signed TLS certificate for `shop.example.test`.
+HTTPS was implemented using a self-signed TLS certificate for `Stanleystore.test`.
 
 ### Implementation
 
@@ -246,7 +246,7 @@ HTTPS was implemented using a self-signed TLS certificate for `shop.example.test
   -keyout stanleystore.test.key \
   -out stanleystore.test.crt \
   -subj "/CN=stanleystore.test" \
-  -addext "subjectAltName=DNS:shop.example.test"
+  -addext "subjectAltName=DNS:stanleystore.test"
      
 - Created a Kubernetes TLS Secret in `gateway-system`
     - kubectl create secret tls stanleystore-test-tls \
