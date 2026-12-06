@@ -65,12 +65,11 @@ using:
 
 ### 5. Configure the Gateway
 I created and configure the GatewayClass, and Gateway manifests and ensure the gateway is connected to the retail namespace through gatewayacess enabled.
-kubectl apply -f gateway/
-kubectl apply -f routes/
+- kubectl apply -f gateway/
 
 ### 6. Configure HTTPRoutes
 Apply the storefront and Catalog health-check HTTPRoutes 
-
+- kubectl apply -f routes/
 
 ### 7. Test Routing
 Test the storefront and Catalog health-check endpoints using the configured hostname
