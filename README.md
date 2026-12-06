@@ -141,6 +141,10 @@ How to do safe Canary + Rollback without downtime
 ## Original Version Reference
 See [Original Version Reference](./doc/doc/original-version-reference.md) for details about the original AWS Retail Store Sample Application and the resources adapted for this project.
 
+### 12 Cleanup
+Delete only the Kubernetes resources created for this lab when finished.
+Do not delete persistent data unless you have a separate backup and a clear reason.
+
 ## Assessment question:
 
 ### 1. How do GatewayClass, Gateway and HTTPRoute relate?
