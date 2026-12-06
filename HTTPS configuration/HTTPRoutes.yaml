@@ -32,7 +32,7 @@ spec:
   parentRefs:
     - name: retail-gateway
       namespace: gateway-system
-      sectionName: http
+      sectionName: https
   hostnames:
     - stanleystore.test
   rules:
