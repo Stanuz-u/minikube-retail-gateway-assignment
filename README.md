@@ -145,19 +145,16 @@ See [Original Version Reference](./doc/doc/original-version-reference.md) for de
 
 ### 1. How do GatewayClass, Gateway and HTTPRoute relate?
 - GatewayClass identifies the Gateway controller.
-
 - Gateway references the GatewayClass through spec.gatewayClassName.
-
 - HTTPRoute attaches to the Gateway using parentRefs.
-
 - The Gateway controller configures the data plane to forward matching requests to the     appropriate backend Service.
 
 ### 2. How does Gateway API differ from Ingress?
+Kubernetes Ingress and Gateway API both provide a way to manage external access to applications running inside Kubernetes.
+However, Gateway API provides a more flexible and expressive routing model.
+Kubernetes Ingress and Gateway API both provide a way to manage external access to applications running inside Kubernetes.
+However, Gateway API provides a more flexible and expressive routing model.
 
-Kubernetes Ingress and Gateway API both provide a way to manage external access to applications running inside Kubernetes.
-However, Gateway API provides a more flexible and expressive routing model.
-Kubernetes Ingress and Gateway API both provide a way to manage external access to applications running inside Kubernetes.
-However, Gateway API provides a more flexible and expressive routing model.
 ![alt text](./screenshot/gateway-API.PNG)
 
 ### 3. Why use ClusterIP for application Services?
@@ -208,6 +205,7 @@ In this project:
 Stable UI uses the default theme.
 Canary UI uses the orange theme.
 Envoy Gateway distributes requests according to HTTPRoute weights.
+
 ![alt text](./screenshot/canary-table.PNG)
 
 ### 8. To migrate this design to Amazon EKS, I would retain the Kubernetes architecture while replacing Minikube with AWS-managed infrastructure.
@@ -220,4 +218,5 @@ Envoy Gateway distributes requests according to HTTPRoute weights.
    kubectl get svc -n envoy-gateway-system
 - Configure DNS and HTTPS: Use Route 53 to point stanleystore.com to the NLB endpoint and configure HTTPS with an appropriate TLS certificate.
 - Test the deployment: Verify external access, HTTPRoute rules, catalog health checks, URL rewriting, canary traffic distribution and pod recovery.
+
 ![alt text](./screenshot/eks-architecture.PNG)
