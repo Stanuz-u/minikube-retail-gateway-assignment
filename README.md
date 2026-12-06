@@ -135,5 +135,85 @@ kubectl get events -A --sort-by=.lastTimestamp
 ```
 
 ## Original Version Reference
-See [Original Version Reference](./doc/original-version-reference.md) for details about the original AWS Retail Store Sample Application and the resources adapted for this project.
+See [Original Version Reference](./doc/doc/original-version-reference.md) for details about the original AWS Retail Store Sample Application and the resources adapted for this project.
 
+## Assessment question:
+
+### 1. How do GatewayClass, Gateway and HTTPRoute relate?
+- GatewayClass identifies the Gateway controller.
+
+- Gateway references the GatewayClass through spec.gatewayClassName.
+
+- HTTPRoute attaches to the Gateway using parentRefs.
+
+- The Gateway controller configures the data plane to forward matching requests to the     appropriate backend Service.
+
+### 2. How does Gateway API differ from Ingress?
+
+Kubernetes Ingress and Gateway API both provide a way to manage external access to applications running inside Kubernetes.
+However, Gateway API provides a more flexible and expressive routing model.
+Kubernetes Ingress and Gateway API both provide a way to manage external access to applications running inside Kubernetes.
+However, Gateway API provides a more flexible and expressive routing model.
+![alt text](./screenshot/gateway-API.PNG)
+
+### 3. Why use ClusterIP for application Services?
+ClusterIP exposes a Kubernetes Service through an internal IP address that is accessible within the cluster.
+In this project, the UI and Catalog Services use ClusterIP because they do not need independent public IP addresses.
+External requests enter through the Gateway, which forwards traffic to the appropriate internal Service.
+
+### 4. Why is Minikube tunnel required?
+Minikube tunnel provides access to Kubernetes Services of type LoadBalancer in a local Minikube environment.
+In this project, Envoy Gateway exposes its data-plane Service through a LoadBalancer Service.
+Because Minikube runs locally rather than on a cloud provider with a managed load balancer, the external address may initially remain pending.
+
+### 5. How do host and path matching work?
+Host and path matching allow Gateway API to determine which HTTPRoute should handle an incoming request.
+
+Host matching
+The hostname identifies the domain requested by the client. example stanleystore.com
+
+Path matching
+The URL path identifies the resource or endpoint requested by the client.
+
+This project uses different path-matching methods:
+PathPrefix: Matches a path and its subpaths.
+Exact: Matches only the specified path e.g The HTTPRoute matches the exact path:
+/api/catalog/health then It then applies URL rewriting: /api/catalog/health → /health
+
+### 6. What does allowedRoutes restrict?
+allowedRoutes controls which HTTPRoute resources are permitted to attach to a Gateway listener.
+It helps enforce namespace boundaries and prevents unauthorized application teams from using shared Gateway infrastructure. This means only namespaces carrying the label:
+gateway-access: enabled
+
+### 7. How do Canary and Rolling Releases differ?
+Canary and Rolling deployments are both strategies for releasing application updates, but they manage traffic differently.
+
+## Rolling Deployment
+A Rolling Deployment gradually replaces existing application Pods with new Pods. 
+The Deployment controller manages the replacement process.
+For example:
+Kubernetes starts new application Pods.
+New Pods become ready.
+Old Pods are gradually terminated.
+The deployment moves towards the new version.
+
+## Canary Deployment
+A Canary Deployment introduces a new application version alongside the existing Stable version.
+Traffic is gradually directed to the new version using weighted routing.
+In this project:
+Stable UI uses the default theme.
+Canary UI uses the orange theme.
+Envoy Gateway distributes requests according to HTTPRoute weights.
+![alt text](./screenshot/canary-table.PNG)
+
+### 8. To migrate this design to Amazon EKS, I would retain the Kubernetes architecture while replacing Minikube with AWS-managed infrastructure.
+- Provision EKS: Create an EKS cluster inside a VPC with public and private subnets,   managed node groups, IAM roles and security groups.
+- Configure access: Install AWS CLI, kubectl and Helm, then connect to the cluster:
+   aws eks update-kubeconfig --region REGION --name CLUSTER_NAME
+- Install Envoy Gateway: Install Gateway API CRDs and Envoy Gateway using Helm. Reconfigure the GatewayClass and Gateway for EKS.
+- Deploy the application: Deploy the Retail Store application into the retail namespace, keeping the UI, Canary UI and Catalog Services as ClusterIP Services.
+- Expose the application: Expose Envoy Gateway through an internet-facing AWS Network Load Balancer (NLB). Retrieve its external DNS hostname using:
+   kubectl get svc -n envoy-gateway-system
+- Configure DNS and HTTPS: Use Route 53 to point stanleystore.com to the NLB endpoint and configure HTTPS with an appropriate TLS certificate.
+- Test the deployment: Verify external access, HTTPRoute rules, catalog health checks, URL rewriting, canary traffic distribution and pod recovery.
+![alt text](./screenshot/eks-architecture.PNG)
