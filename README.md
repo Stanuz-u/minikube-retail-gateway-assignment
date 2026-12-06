@@ -57,10 +57,10 @@ helm install eg oci://docker.io/envoyproxy/gateway-helm --version v1.10.0 -n env
 ### 4. Deploy the Retail Store Application
 i deployed Deploy the AWS Retail Store Sample Application into the `retail` namespace.
 using kubectl port-forward -n retail svc/ui 8080:80 to connect my localhost to the pod service (ui) pod. The browse the using http://localhost :8080
-[View Stable and Canary Demo](./screenshot/storefront-video.mp4)
+[View Storefront ui](./screenshot/storefront-video.mp4)
 
 ### 5. Configure the Gateway
-i created and configure the GatewayClass, and Gateway manifests ensure thegateway is connect to the retail namespace.
+I created and configure the GatewayClass, and Gateway manifests. To ensure the gateway is connected to the retail namespace through gatewayacess enabled.
 
 ### 6. Configure HTTPRoutes
 Apply the storefront and Catalog health-check HTTPRoutes 
@@ -133,6 +133,10 @@ kubectl get svc -A
 kubectl describe gateway retail-gateway -n gateway-system
 kubectl get events -A --sort-by=.lastTimestamp
 ```
+## What I Learned
+Gateway API separates Infra (Gateway) from App (HTTPRoute) — better than old Ingress
+Why HTTPRoute can show 404 even when Pods are running
+How to do safe Canary + Rollback without downtime
 
 ## Original Version Reference
 See [Original Version Reference](./doc/doc/original-version-reference.md) for details about the original AWS Retail Store Sample Application and the resources adapted for this project.

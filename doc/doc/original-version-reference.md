@@ -9,7 +9,9 @@ UI Helm chart version:
 ui-1.2.1
 
 Namespace:
-retail
+- retail
+- gateway-system
+- testing
 
 Original UI resources:
 - Deployment: ui
