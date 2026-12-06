@@ -4,7 +4,7 @@
 
 This project demonstrates how to deploy and manage the AWS Retail Store Sample Application on a local Kubernetes cluster using Minikube, Kubernetes Gateway API, and Envoy Gateway.
 
-The project covers:
+What i built:
 
 - Kubernetes GatewayClass and Gateway configuration
 - HTTP routing using HTTPRoute
@@ -48,30 +48,39 @@ The rewritten request is forwarded to the Catalog Service on port 80.
 i Installed Docker Desktop, Minikube, kubectl, Helm, Git, and Git Bash.
 
 ### 2. Start a Dedicated Minikube Cluster
-i start the cluser using minikube start -p retail --driver=docker --cpus=2 --memory=3072 --kubernetes-version=v1.34.0 
+- I start the cluser using minikube start -p retail --driver=docker --cpus=2 --memory=3072 --kubernetes-version=v1.34.0 
+- I created three (3) namespaces namely; retail, gateway-system and testing.
+- Giving acess policy to retail through gatewayacess enabled.
 
 ### 3. Install Envoy Gateway
-i Installed Envoy Gateway using its Helm chart.
+I Installed Envoy Gateway using its Helm chart.
 helm install eg oci://docker.io/envoyproxy/gateway-helm --version v1.10.0 -n envoy-gateway-system --create-namespace
 
 ### 4. Deploy the Retail Store Application
-i deployed Deploy the AWS Retail Store Sample Application into the `retail` namespace.
-using kubectl port-forward -n retail svc/ui 8080:80 to connect my localhost to the pod service (ui) pod. The browse the using http://localhost :8080
+I deployed Deploy the AWS Retail Store Sample Application into the `retail` namespace.
+using: 
+- kubectl port-forward -n retail svc/ui 8080:80 to connect my localhost to the pod service (ui) pod. 
+- The browse the using http://localhost :8080
 [View Storefront ui](./screenshot/storefront-video.mp4)
 
 ### 5. Configure the Gateway
-I created and configure the GatewayClass, and Gateway manifests. To ensure the gateway is connected to the retail namespace through gatewayacess enabled.
+I created and configure the GatewayClass, and Gateway manifests and ensure the gateway is connected to the retail namespace through gatewayacess enabled.
+kubectl apply -f gateway/
+kubectl apply -f routes/
 
 ### 6. Configure HTTPRoutes
 Apply the storefront and Catalog health-check HTTPRoutes 
 
 
 ### 7. Test Routing
+Test the storefront and Catalog health-check endpoints using the configured hostname
+stanleystore.test.
+
 ![alt text](./screenshot/storefront-ui.PNG)
-Test the storefront and Catalog health-check endpoints using the configured hostname.
 
 ### 8. Deploy the Canary Version
 [View Stable and Canary Demo](./screenshot/stable-canary.mp4)
+
 Deploy the Canary UI with a different theme from the Stable UI.
 
 
@@ -100,10 +109,10 @@ kubectl apply -f manifest/ui-v2.yaml
 
 ## Configure Traffic Splitting
 The following files contain different traffic configurations:
-traffic-90-10%.yaml — 90% Stable and 10% Canary.
-traffic-50-50%.yaml — 50% Stable and 50% Canary.
-canary-traffic-100%canary.yaml — 100% Canary.
-stable-100%.yaml — 100% Stable (rollback).
+- traffic-90-10%.yaml — 90% Stable and 10% Canary.
+- traffic-50-50%.yaml — 50% Stable and 50% Canary.
+- canary-traffic-100%canary.yaml — 100% Canary.
+- stable-100%.yaml — 100% Stable (rollback).
 
 
 ## Catalog Health Check
@@ -134,16 +143,16 @@ kubectl describe gateway retail-gateway -n gateway-system
 kubectl get events -A --sort-by=.lastTimestamp
 ```
 ## What I Learned
-Gateway API separates Infra (Gateway) from App (HTTPRoute) — better than old Ingress
-Why HTTPRoute can show 404 even when Pods are running
-How to do safe Canary + Rollback without downtime
+- Gateway API separates Infra (Gateway) from App (HTTPRoute) better than old Ingress
+- Why HTTPRoute can show 404 even when Pods are running
+- How to do safe Canary + Rollback without downtime
 
 ## Original Version Reference
 See [Original Version Reference](./doc/doc/original-version-reference.md) for details about the original AWS Retail Store Sample Application and the resources adapted for this project.
 
 ### 12 Cleanup
-Delete only the Kubernetes resources created for this lab when finished.
-Do not delete persistent data unless you have a separate backup and a clear reason.
+- Delete only the Kubernetes resources created for this lab when finished.
+- Do not delete persistent data unless you have a separate backup and a clear reason.
 
 ## Assessment question:
 
