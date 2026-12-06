@@ -141,6 +141,10 @@ How to do safe Canary + Rollback without downtime
 ## Original Version Reference
 See [Original Version Reference](./doc/doc/original-version-reference.md) for details about the original AWS Retail Store Sample Application and the resources adapted for this project.
 
+### 12 Cleanup
+Delete only the Kubernetes resources created for this lab when finished.
+Do not delete persistent data unless you have a separate backup and a clear reason.
+
 ## Assessment question:
 
 ### 1. How do GatewayClass, Gateway and HTTPRoute relate?
@@ -189,7 +193,7 @@ gateway-access: enabled
 ### 7. How do Canary and Rolling Releases differ?
 Canary and Rolling deployments are both strategies for releasing application updates, but they manage traffic differently.
 
-## Rolling Deployment
+### Rolling Deployment
 A Rolling Deployment gradually replaces existing application Pods with new Pods. 
 The Deployment controller manages the replacement process.
 For example:
@@ -198,7 +202,7 @@ New Pods become ready.
 Old Pods are gradually terminated.
 The deployment moves towards the new version.
 
-## Canary Deployment
+### Canary Deployment
 A Canary Deployment introduces a new application version alongside the existing Stable version.
 Traffic is gradually directed to the new version using weighted routing.
 In this project:
